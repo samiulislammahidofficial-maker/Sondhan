@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// সন্ধান (Sondhan) Firestore rules.
+// All sensitive collections (guest_usage, dossier_cache, community_tags,
+// optout_requests, optout_blocklist) are written ONLY by the server via the
+// Firebase Admin SDK, which bypasses these rules. Clients get no direct access.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A signed-in user may read their own usage document (daily scan counter).
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Everything else: server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

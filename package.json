@@ -1,0 +1,31 @@
+{
+  "name": "sondhan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "সন্ধান (Sondhan) — Public Profile Research, Trust Check & Digital Self-Audit",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "firebase": "^13.5.0",
+    "firebase-admin": "^14.6.0",
+    "libphonenumber-js": "^1.13.18",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
+  }
+}

@@ -1,0 +1,21 @@
+// A compact built-in list of common disposable / temporary email domains.
+export const DISPOSABLE_DOMAINS = new Set([
+  '10minutemail.com', '10minutemail.net', '20minutemail.com', 'mailinator.com', 'mailinator.net',
+  'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamailblock.com', 'sharklasers.com',
+  'grr.la', 'pokemail.net', 'spam4.me', 'yopmail.com', 'yopmail.net', 'yopmail.fr', 'tempmail.com',
+  'temp-mail.org', 'temp-mail.io', 'tempmail.net', 'tempmailo.com', 'tempail.com', 'tempr.email',
+  'throwawaymail.com', 'trashmail.com', 'trashmail.net', 'trashmail.de', 'getnada.com', 'nada.email',
+  'dispostable.com', 'maildrop.cc', 'mailnesia.com', 'mintemail.com', 'mohmal.com', 'emailondeck.com',
+  'fakeinbox.com', 'fakemail.net', 'getairmail.com', 'mailcatch.com', 'mailpoof.com', 'moakt.com',
+  'mytemp.email', 'spambox.us', 'spamgourmet.com', 'tempinbox.com', 'burnermail.io', 'discard.email',
+  'dropmail.me', 'emailfake.com', 'fexbox.org', 'inboxkitten.com', 'mail.tm', 'mail7.io', 'mailsac.com',
+  'minuteinbox.com', 'mvrht.net', 'owlymail.com', 'tmail.ws', 'tmpmail.org', 'tmpmail.net', 'wegwerfmail.de',
+  'byom.de', 'cuvox.de', 'dayrep.com', 'einrot.com', 'fleckens.hu', 'gustr.com', 'jourrapide.com',
+  'rhyta.com', 'superrito.com', 'teleworm.us', 'armyspy.com', 'emltmp.com', 'linshiyouxiang.net',
+  '1secmail.com', '1secmail.net', '1secmail.org', 'kzccv.com', 'qiott.com', 'wuuvo.com', 'tempmailaddress.com',
+  'anonbox.net', 'spamex.com', 'mailforspam.com', 'tempmail.plus', 'mailto.plus', 'fextemp.com',
+  'emailtemporanea.net', 'correotemporal.org', 'disposablemail.com', 'easytrashmail.com', 'harakirimail.com',
+  'incognitomail.org', 'jetable.org', 'kurzepost.de', 'lroid.com', 'mailexpire.com', 'meltmail.com',
+  'mt2015.com', 'nospam.ze.tc', 'objectmail.com', 'proxymail.eu', 'rcpt.at', 'safetymail.info',
+  'spamfree24.org', 'temporaryemail.net', 'temporaryinbox.com', 'trbvm.com', 'yomail.info',
+]);
