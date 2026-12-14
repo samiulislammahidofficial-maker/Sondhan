@@ -100,10 +100,8 @@ export default async function handler(req, res) {
 
     const tier1Promise = runTier1(ids);
 
-    // Phone numbers are NEVER used for web search (no number → identity resolution).
-    const webClues = { ...clues };
-    delete webClues.phone;
-    const clueList = buildClueList(webClues);
+    // Include all provided clues (including phone formats) for public web lookup.
+    const clueList = buildClueList(clues);
 
     let search = null;
     if (clueList.length) {
@@ -122,7 +120,7 @@ export default async function handler(req, res) {
       totalResults: search?.totalResults || 0,
       relaxed: search?.relaxed || false,
       queries: search?.queries || null,
-      phoneOnly: !clueList.length && !!ids.phone,
+      phoneOnly: !clues.name && !clues.emailOrHandle && !!ids.phone,
       demo: { search: !services.serper },
       guest: guest && { remaining: guest.remaining, limit: guest.limit },
     });

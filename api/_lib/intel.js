@@ -62,6 +62,26 @@ export function phoneIntel(raw) {
 /** Canonical phone value for hashing (E.164 when parseable). */
 export const phoneKey = (raw) => phoneIntel(raw).e164 || String(raw || '').trim();
 
+/** Generates public web search variants for a phone number (e.g. BD local, dashed, E.164). */
+export function phoneSearchVariants(raw) {
+  const info = phoneIntel(raw);
+  const out = new Set();
+  const cleaned = String(raw || '').trim();
+  if (info.e164) out.add(info.e164);
+  if (info.country === 'BD' && info.e164) {
+    const local = '0' + info.e164.replace(/^\+880/, '');
+    if (/^01\d{9}$/.test(local)) {
+      out.add(local);
+      out.add(`${local.slice(0, 5)}-${local.slice(5)}`);
+    }
+  } else if (info.formatted) {
+    out.add(info.formatted);
+  }
+  if (!out.size && cleaned) out.add(cleaned);
+  return [...out].slice(0, 3);
+}
+
+
 async function gravatar(email) {
   const hash = md5(email.trim().toLowerCase());
   const url = `https://www.gravatar.com/avatar/${hash}?s=200&d=404`;

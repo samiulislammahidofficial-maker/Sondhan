@@ -4,7 +4,7 @@
 import { allowMethods, body, serviceStatus } from './_lib/http.js';
 import { idHash } from './_lib/hash.js';
 import { getUser } from './_lib/auth.js';
-import { runTier1, computeTrust, phoneKey } from './_lib/intel.js';
+import { runTier1, computeTrust, phoneKey, phoneSearchVariants } from './_lib/intel.js';
 import { serperMulti } from './_lib/serper.js';
 import { mockDossier } from './_lib/mock.js';
 import { synthesizeDossier, heuristicDossier } from './_lib/gemini.js';
@@ -98,10 +98,13 @@ export default async function handler(req, res) {
     } else {
       const name = candidate.displayName.replace(/\s*[-|·].*$/, '').trim() || clues.name;
       const context = clues.workplaceOrClub || clues.university || clues.schoolOrCollege || clues.cityOrArea || '';
+      const phoneVariants = ids.phone ? phoneSearchVariants(ids.phone) : [];
       const queries = [
         `${q(name)}${context ? ` ${q(context)}` : ''}`,
         `${q(name)} (site:linkedin.com/in OR site:github.com OR site:medium.com OR site:behance.net OR site:researchgate.net)`,
-        `${q(name)} (conference OR speaker OR competition OR award OR winner OR article OR olympiad)`,
+        phoneVariants.length
+          ? `(${phoneVariants.map(q).join(' OR ')})`
+          : `${q(name)} (conference OR speaker OR competition OR award OR winner OR article OR olympiad)`,
       ];
       const lists = await serperMulti(queries);
       const seen = new Set();

@@ -185,16 +185,20 @@ export default function Home() {
 
         {!scanning && result && !result.removed && (
           <>
-            {result.tier1 && <Tier1Card tier1={result.tier1} phoneOnly={result.phoneOnly} />}
-            {!result.phoneOnly && (
-              <CandidatePicker
-                candidates={result.candidates}
-                relaxed={result.relaxed}
-                demo={result.demo?.search}
-                onSelect={unlockDossier}
-                loadingId={loadingCand}
+            {result.tier1 && (
+              <Tier1Card
+                tier1={result.tier1}
+                phoneOnly={result.phoneOnly}
+                hasCandidates={(result.candidates || []).length > 0}
               />
             )}
+            <CandidatePicker
+              candidates={result.candidates}
+              relaxed={result.relaxed}
+              demo={result.demo?.search}
+              onSelect={unlockDossier}
+              loadingId={loadingCand}
+            />
           </>
         )}
       </section>

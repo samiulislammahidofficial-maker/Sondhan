@@ -4,6 +4,7 @@
 import { splitInterests } from '../../shared/inputs.js';
 import { platformOf, domainOf } from '../../shared/platforms.js';
 import { normalizeUrl } from '../../src/types/dossierSchema.js';
+import { phoneSearchVariants } from './intel.js';
 
 const GENERIC = new Set([
   'the', 'of', 'and', 'school', 'college', 'university', 'high', 'dept', 'department', 'club',
@@ -16,6 +17,7 @@ const q = (s) => `"${String(s).replace(/"/g, '')}"`;
 export function buildClueList(clues) {
   const list = [];
   if (clues.name) list.push({ key: 'name', label: 'Name', value: clues.name });
+  if (clues.phone) list.push({ key: 'phone', label: 'Phone', value: clues.phone, variants: phoneSearchVariants(clues.phone) });
   if (clues.emailOrHandle) list.push({ key: 'emailOrHandle', label: 'Email/Handle', value: clues.emailOrHandle.replace(/^@/, '') });
   if (clues.schoolOrCollege) list.push({ key: 'schoolOrCollege', label: 'School', value: clues.schoolOrCollege });
   if (clues.university) list.push({ key: 'university', label: 'University', value: clues.university.split(',')[0].trim() });
@@ -36,6 +38,15 @@ export function clueMatches(clue, haystack) {
   const h = haystack.toLowerCase();
   const phrase = clue.value.toLowerCase();
   if (h.includes(phrase)) return true;
+  if (clue.key === 'phone') {
+    const variants = clue.variants || [clue.value];
+    if (variants.some((v) => h.includes(v.toLowerCase()))) return true;
+    const hDigits = h.replace(/\D/g, '');
+    return variants.some((v) => {
+      const d = v.replace(/\D/g, '');
+      return d.length >= 9 && hDigits.includes(d.slice(-10));
+    });
+  }
   if (clue.key === 'emailOrHandle') return false;
   const t = tokens(clue.value, clue.key !== 'name');
   if (!t.length) return false;
@@ -44,17 +55,32 @@ export function clueMatches(clue, haystack) {
   return hit >= Math.ceil(t.length * 0.6);
 }
 
+function formatClueQuery(c) {
+  if (c.key === 'phone' && Array.isArray(c.variants) && c.variants.length > 1) {
+    return `(${c.variants.map((v) => q(v)).join(' OR ')})`;
+  }
+  return q(c.value);
+}
+
 export function buildStrictQuery(clueList) {
-  return clueList.slice(0, 6).map((c) => q(c.value)).join(' ');
+  return clueList.slice(0, 6).map(formatClueQuery).join(' ');
 }
 
 export function buildRelaxedQueries(clueList) {
+  const phone = clueList.find((c) => c.key === 'phone');
   const name = clueList.find((c) => c.key === 'name') || clueList.find((c) => c.key === 'emailOrHandle');
-  if (!name) return clueList.slice(0, 3).map((c) => q(c.value));
-  const order = ['schoolOrCollege', 'university', 'workplaceOrClub', 'interest', 'cityOrArea'];
+  if (!name && phone) {
+    const pq = formatClueQuery(phone);
+    return [
+      `${pq} (site:facebook.com OR site:linkedin.com OR site:github.com OR site:bikroy.com)`,
+      `${pq} ("contact" OR "phone" OR "call" OR "whatsapp" OR "bd")`,
+    ];
+  }
+  if (!name) return clueList.slice(0, 3).map(formatClueQuery);
+  const order = ['phone', 'schoolOrCollege', 'university', 'workplaceOrClub', 'interest', 'cityOrArea'];
   const others = order.flatMap((k) => clueList.filter((c) => c.key === k && c !== name));
-  const pairs = others.slice(0, 2).map((c) => `${q(name.value)} ${q(c.value)}`);
-  const social = `${q(name.value)} (site:linkedin.com/in OR site:github.com OR site:behance.net OR site:medium.com)`;
+  const pairs = others.slice(0, 2).map((c) => `${formatClueQuery(name)} ${formatClueQuery(c)}`);
+  const social = `${formatClueQuery(name)} (site:linkedin.com/in OR site:github.com OR site:behance.net OR site:medium.com)`;
   return [...pairs, social].slice(0, 3);
 }
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Phone, Mail, AtSign, ExternalLink, CheckCircle2, XCircle, Info } from 'lucide-react';
 import TrustMeterCard from './TrustMeterCard.jsx';
 
-export default function Tier1Card({ tier1, phoneOnly = false }) {
+export default function Tier1Card({ tier1, phoneOnly = false, hasCandidates = false }) {
   const [tags, setTags] = useState(tier1?.communityTags || []);
   const [trust, setTrust] = useState(tier1?.trust || null);
 
@@ -111,11 +111,11 @@ export default function Tier1Card({ tier1, phoneOnly = false }) {
               </div>
             )}
 
-            {phoneOnly && (
+            {phoneOnly && !hasCandidates && (
               <div className="flex items-start gap-2 rounded-xl border border-brand-100 bg-brand-50/60 p-3 text-xs text-brand-900 dark:border-brand-900 dark:bg-brand-950/30 dark:text-brand-200">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                 <span>
-                  For privacy, phone numbers only show carrier metadata and community trust reports — সন্ধান never resolves a phone number to a private person’s name. Add a name or clues in Multi-Clue Search to research a public profile.
+                  No publicly indexed web pages matched this phone number yet. Private personal numbers that were never posted online won't appear on Google — you can still check/add a Community Tag or combine clues in Multi-Clue Search.
                 </span>
               </div>
             )}
